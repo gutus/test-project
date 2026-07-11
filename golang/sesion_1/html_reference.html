@@ -1,0 +1,2054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive HTML Tag Reference & Sandbox Playground</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  
+  <style>
+    /* CSS CUSTOM PROPERTIES FOR LIGHT/DARK THEMES */
+    :root {
+      /* Transitions */
+      --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      
+      /* Base Fonts */
+      --font-display: 'Outfit', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-mono: 'Fira Code', monospace;
+    }
+
+    /* Light Theme (Default) */
+    body {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-tertiary: #f1f5f9;
+      --border-color: rgba(15, 23, 42, 0.08);
+      --border-focus: #6366f1;
+      --text-primary: #0f172a;
+      --text-secondary: #64748b;
+      --text-muted: #94a3b8;
+      
+      --accent: #4f46e5;
+      --accent-rgb: 79, 70, 229;
+      --accent-hover: #3730a3;
+      --accent-light: rgba(79, 70, 229, 0.08);
+      
+      --success: #10b981;
+      --success-light: rgba(16, 185, 129, 0.08);
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      
+      --card-bg: rgba(255, 255, 255, 0.7);
+      --sidebar-bg: rgba(248, 250, 252, 0.85);
+      --glass-blur: blur(16px);
+      --card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02);
+      
+      /* Syntax Highlighting */
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --syn-tag: #f43f5e;
+      --syn-attr: #38bdf8;
+      --syn-val: #a7f3d0;
+      --syn-comment: #64748b;
+    }
+
+    /* Dark Theme */
+    body.dark-theme {
+      --bg-primary: #090d16;
+      --bg-secondary: #0f172a;
+      --bg-tertiary: #1e293b;
+      --border-color: rgba(255, 255, 255, 0.06);
+      --border-focus: #818cf8;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #475569;
+      
+      --accent: #6366f1;
+      --accent-rgb: 99, 102, 241;
+      --accent-hover: #818cf8;
+      --accent-light: rgba(99, 102, 241, 0.15);
+      
+      --success: #34d399;
+      --success-light: rgba(52, 211, 153, 0.12);
+      --warning: #fbbf24;
+      --danger: #f87171;
+      
+      --card-bg: rgba(15, 23, 42, 0.65);
+      --sidebar-bg: rgba(9, 13, 22, 0.8);
+      --glass-blur: blur(20px);
+      --card-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.3), 0 1px 4px rgba(255, 255, 255, 0.02);
+      
+      /* Syntax Highlighting */
+      --code-bg: #0b0f19;
+      --code-text: #f1f5f9;
+      --syn-tag: #fb7185;
+      --syn-attr: #7dd3fc;
+      --syn-val: #a7f3d0;
+      --syn-comment: #475569;
+    }
+
+    /* GLOBAL RESET & STYLES */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: background-color var(--transition-normal), color var(--transition-normal);
+    }
+
+    /* Scrollbar Design */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--text-muted);
+    }
+
+    /* APP HEADER */
+    .app-header {
+      background: var(--sidebar-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 0.75rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background-color var(--transition-normal), border var(--transition-normal);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #4f46e5, #06b6d4);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 800;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+    }
+
+    .brand-text h1 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      background: linear-gradient(135deg, var(--text-primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-text p {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    /* Primary Actions */
+    .btn {
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all var(--transition-fast);
+      border: 1px solid transparent;
+      font-family: var(--font-body);
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+      border-color: var(--border-color);
+    }
+    .btn-secondary:hover {
+      background: var(--border-color);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: white;
+      box-shadow: 0 4px 12px rgba(var(--accent-rgb), 0.2);
+    }
+    .btn-accent:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .theme-toggle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    .theme-toggle:hover {
+      background: var(--border-color);
+      transform: rotate(15deg);
+    }
+
+    .theme-toggle svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+    }
+
+    .theme-toggle .sun-icon { display: none; }
+    .dark-theme .theme-toggle .sun-icon { display: block; }
+    .dark-theme .theme-toggle .moon-icon { display: none; }
+
+    /* LAYOUT CONTAINER */
+    .main-container {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* SIDEBAR NAVIGATION */
+    .sidebar {
+      width: 320px;
+      background: var(--sidebar-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border-right: 1px solid var(--border-color);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      height: 100%;
+      overflow-y: auto;
+      z-index: 90;
+      transition: all var(--transition-normal);
+    }
+
+    /* Search Bar inside Sidebar */
+    .search-wrapper {
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.75rem 1rem 0.75rem 2.5rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      transition: all var(--transition-fast);
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.01);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px var(--accent-light);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-secondary);
+      pointer-events: none;
+    }
+
+    .search-icon svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      fill: none;
+    }
+
+    /* Sidebar Category List */
+    .categories-section h3 {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+    }
+
+    .categories-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .category-btn {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all var(--transition-fast);
+    }
+
+    .category-btn:hover {
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    .category-btn.active {
+      background: var(--accent);
+      color: white;
+    }
+
+    .category-count {
+      font-size: 0.75rem;
+      padding: 0.15rem 0.4rem;
+      border-radius: 10px;
+      background: var(--bg-tertiary);
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+    }
+
+    .category-btn.active .category-count {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+    }
+
+    /* Tag Quick Links in Sidebar */
+    .tag-links-section {
+      border-top: 1px solid var(--border-color);
+      padding-top: 1.5rem;
+    }
+
+    .tag-links-section h3 {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+    }
+
+    .tag-links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(65px, 1fr));
+      gap: 0.35rem;
+    }
+
+    .tag-link-item {
+      padding: 0.35rem 0.5rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .tag-link-item:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-light);
+      transform: translateY(-1px);
+    }
+
+    /* DASHBOARD / WORKSPACE */
+    .workspace {
+      flex: 1;
+      padding: 2rem;
+      height: 100%;
+      overflow-y: auto;
+      max-width: 1400px;
+      margin: 0 auto;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    /* LIVE SANDBOX PLAYGROUND SECTION */
+    .sandbox-panel {
+      background: var(--card-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+
+    .sandbox-header {
+      background: var(--bg-tertiary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sandbox-title {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .sandbox-dot {
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .sandbox-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .sandbox-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 250px;
+      height: 320px;
+    }
+
+    .sandbox-editor-wrapper {
+      position: relative;
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sandbox-editor {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      border: none;
+      resize: none;
+      background: var(--code-bg);
+      color: var(--code-text);
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      padding: 1rem;
+      line-height: 1.6;
+      outline: none;
+    }
+
+    .sandbox-preview-wrapper {
+      background: var(--bg-secondary);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .preview-iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: transparent;
+    }
+
+    .sandbox-label {
+      position: absolute;
+      right: 0.75rem;
+      bottom: 0.75rem;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      pointer-events: none;
+      background: var(--bg-secondary);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-color);
+      z-index: 10;
+    }
+
+    /* CATALOG CONTROLS & HEADER */
+    .catalog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 0.5rem;
+    }
+
+    .catalog-title h2 {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .catalog-title p {
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      margin-top: 0.25rem;
+    }
+
+    /* TAG SHOWCASE GRID */
+    .catalog-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    /* TAG CARD CONTAINER */
+    .tag-card {
+      background: var(--card-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .tag-card:hover {
+      border-color: rgba(var(--accent-rgb), 0.2);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Card Top Bar */
+    .card-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: rgba(var(--accent-rgb), 0.01);
+    }
+
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .tag-badge {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .card-badges {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .badge {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      padding: 0.25rem 0.5rem;
+      border-radius: 6px;
+    }
+
+    .badge-display {
+      background: var(--bg-tertiary);
+      color: var(--text-secondary);
+    }
+
+    .badge-cat {
+      background: rgba(var(--accent-rgb), 0.1);
+      color: var(--accent);
+    }
+
+    /* Card Details */
+    .card-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .tag-desc {
+      color: var(--text-secondary);
+      font-size: 0.925rem;
+      line-height: 1.6;
+    }
+
+    /* Code and Preview Layout */
+    .tag-playground {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      height: 240px;
+    }
+
+    .code-container {
+      background: var(--code-bg);
+      color: var(--code-text);
+      font-family: var(--font-mono);
+      font-size: 0.825rem;
+      line-height: 1.5;
+      padding: 1rem;
+      overflow: auto;
+      position: relative;
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .pre-code {
+      white-space: pre;
+      margin: 0;
+      text-align: left;
+    }
+
+    .code-actions {
+      position: absolute;
+      right: 0.75rem;
+      top: 0.75rem;
+      display: flex;
+      gap: 0.35rem;
+      opacity: 0.5;
+      transition: opacity var(--transition-fast);
+      z-index: 10;
+    }
+
+    .code-container:hover .code-actions {
+      opacity: 1;
+    }
+
+    .btn-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(15, 23, 42, 0.8);
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .btn-icon:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+      transform: scale(1.05);
+    }
+
+    .btn-icon svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      fill: none;
+    }
+
+    .preview-container {
+      background: var(--bg-secondary);
+      position: relative;
+      height: 100%;
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .preview-iframe-element {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: transparent;
+      flex-grow: 1;
+    }
+
+    /* Attributes List */
+    .tag-attributes {
+      border-top: 1px dashed var(--border-color);
+      padding-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .attributes-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .attributes-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .attr-badge {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      background: var(--bg-tertiary);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+    }
+
+    /* SYNTAX HIGHLIGHTING CLASSES */
+    .code-tag { color: var(--syn-tag); font-weight: 500; }
+    .code-attr { color: var(--syn-attr); }
+    .code-val { color: var(--syn-val); }
+    .code-comment { color: var(--syn-comment); font-style: italic; }
+
+    /* NO RESULTS SCREEN */
+    .no-results {
+      padding: 4rem 2rem;
+      text-align: center;
+      background: var(--card-bg);
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+      display: none;
+    }
+
+    .no-results-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .no-results h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .no-results p {
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+    }
+
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 1024px) {
+      body {
+        height: auto;
+        overflow-y: auto;
+      }
+
+      .main-container {
+        flex-direction: column;
+        height: auto;
+        overflow: visible;
+      }
+      
+      .sidebar {
+        width: 100%;
+        height: auto;
+        overflow-y: visible;
+        position: static;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        padding: 1.25rem 2rem;
+        gap: 1.25rem;
+      }
+      
+      .tag-links-section {
+        display: none; /* Hide quick tags on small viewport sidebars to save space */
+      }
+      
+      .workspace {
+        height: auto;
+        overflow-y: visible;
+        padding: 1.5rem 2rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .app-header {
+        padding: 0.75rem 1.25rem;
+      }
+      
+      .brand-text p {
+        display: none; /* Hide subtitle on tiny screens */
+      }
+      
+      .sandbox-grid {
+        grid-template-columns: 1fr;
+        height: auto;
+        min-height: auto;
+      }
+
+      .sandbox-editor-wrapper {
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        height: 180px;
+      }
+
+      .sandbox-preview-wrapper {
+        height: 180px;
+      }
+
+      .tag-playground {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+
+      .code-container {
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        max-height: 160px;
+      }
+
+      .preview-container {
+        height: 180px;
+      }
+      
+      .workspace {
+        padding: 1rem 1.25rem;
+      }
+      
+      .card-header {
+        padding: 1rem;
+      }
+      
+      .card-body {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-logo">HTML</div>
+      <div class="brand-text">
+        <h1>HTML Tag Explorer</h1>
+        <p>Interactive tag catalog & live sandboxed developer reference</p>
+      </div>
+    </div>
+    
+    <div class="header-controls">
+      <!-- Link back to home project page if needed -->
+      <a href="./index.html" class="btn btn-secondary">
+        <svg style="width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2.5;" viewBox="0 0 24 24">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        Home
+      </a>
+      
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme">
+        <!-- Moon Icon -->
+        <svg class="moon-icon" viewBox="0 0 24 24">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <!-- Sun Icon -->
+        <svg class="sun-icon" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- BODY CONTENT LAYOUT -->
+  <div class="main-container">
+    
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      
+      <!-- Search Input -->
+      <div class="search-wrapper">
+        <span class="search-icon">
+          <svg viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </span>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search HTML tags...">
+      </div>
+
+      <!-- Categories Section -->
+      <div class="categories-section">
+        <h3>Categories</h3>
+        <nav>
+          <ul class="categories-list" id="categoriesList">
+            <li>
+              <button class="category-btn active" data-category="all">
+                <span>All Tags</span>
+                <span class="category-count" id="count-all">0</span>
+              </button>
+            </li>
+            <!-- Script will populate these -->
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Tag Quick Links Section -->
+      <div class="tag-links-section">
+        <h3>Quick Links</h3>
+        <div class="tag-links-grid" id="quickLinksGrid">
+          <!-- Script will populate these -->
+        </div>
+      </div>
+      
+    </aside>
+
+    <!-- MAIN INTERACTIVE WORKSPACE -->
+    <main class="workspace">
+      
+      <!-- SANDBOX SECTION -->
+      <section class="sandbox-panel">
+        <div class="sandbox-header">
+          <div class="sandbox-title">
+            <span class="sandbox-dot"></span>
+            Interactive Live Sandbox Playground
+          </div>
+          <div class="sandbox-actions">
+            <button class="btn btn-secondary btn-icon" id="clearSandbox" title="Clear Playground">
+              <svg viewBox="0 0 24 24">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+              </svg>
+            </button>
+            <button class="btn btn-secondary btn-icon" id="resetSandbox" title="Reset Default Sandbox">
+              <svg viewBox="0 0 24 24">
+                <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+        
+        <div class="sandbox-grid">
+          <div class="sandbox-editor-wrapper">
+            <textarea id="sandboxCode" class="sandbox-editor" spellcheck="false" autocomplete="off"></textarea>
+            <span class="sandbox-label">Editor</span>
+          </div>
+          <div class="sandbox-preview-wrapper">
+            <iframe id="sandboxPreview" class="preview-iframe"></iframe>
+            <span class="sandbox-label">Live Output</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAG EXPLORER HEADER -->
+      <div class="catalog-header">
+        <div class="catalog-title">
+          <h2 id="currentCategoryTitle">All HTML Tags</h2>
+          <p id="catalogSubtitle">Showing comprehensive references with previews & scripts</p>
+        </div>
+      </div>
+
+      <!-- CATALOG GRID -->
+      <section class="catalog-grid" id="catalogGrid">
+        <!-- Tag Cards will be injected dynamically here -->
+      </section>
+
+      <!-- NO RESULTS VIEW -->
+      <div class="no-results" id="noResults">
+        <div class="no-results-icon">🔍</div>
+        <h3>No matching tags found</h3>
+        <p>Try searching for a different term or selecting another category.</p>
+      </div>
+      
+    </main>
+  </div>
+
+  <!-- SCRIPT CONTEXT: DATA & RENDERING LOGIC -->
+  <script>
+    // ----------------------------------------------------
+    // HTML TAG DATABASE
+    // ----------------------------------------------------
+    const tagsDatabase = [
+      // 1. Structure & Metadata
+      {
+        tag: "html",
+        category: "structure",
+        display: "block",
+        desc: "The root element that wraps all content on an HTML page. It tells the browser that this is an HTML document.",
+        snippet: `<html lang="en">
+  <!-- Everything else is contained inside html -->
+  <head>
+    <title>Hello Root</title>
+  </head>
+  <body>
+    <h3>This is the root element container!</h3>
+  </body>
+</html>`,
+        attributes: ["lang", "xmlns"]
+      },
+      {
+        tag: "head",
+        category: "structure",
+        display: "none",
+        desc: "Contains machine-readable information (metadata) about the document, such as its title, scripts, styles, and character set. Contents of head are not visible to the user.",
+        snippet: `<head>
+  <meta charset="UTF-8">
+  <title>Document Metadata Header</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    .meta-demo { color: #4f46e5; font-weight: bold; }
+  </style>
+</head>`,
+        attributes: []
+      },
+      {
+        tag: "title",
+        category: "structure",
+        display: "none",
+        desc: "Defines the document's title that is shown in a browser's title bar or a page's tab. It is required in all HTML documents.",
+        snippet: `<title>Home | Learn HTML Reference</title>`,
+        attributes: []
+      },
+      {
+        tag: "body",
+        category: "structure",
+        display: "block",
+        desc: "Defines the document's body, which contains all user-visible page elements like text, images, hyperlinks, tables, lists, etc.",
+        snippet: `<body>
+  <h2>Welcome to the Body Content</h2>
+  <p>All visible visual interfaces reside within the body tag.</p>
+</body>`,
+        attributes: []
+      },
+      {
+        tag: "meta",
+        category: "structure",
+        display: "none",
+        desc: "Provides metadata about the HTML document that won't be displayed on the page but will be machine parsable (e.g. for search engines, browsers).",
+        snippet: `<!-- Character Encoding -->
+<meta charset="UTF-8">
+<!-- Responsive Viewport Setting -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Page Description for SEO -->
+<meta name="description" content="A comprehensive reference for HTML tags with live sandboxed playgrounds.">`,
+        attributes: ["charset", "name", "content", "http-equiv"]
+      },
+      {
+        tag: "style",
+        category: "structure",
+        display: "none",
+        desc: "Used to embed internal CSS styling rules inside an HTML document. Typically placed in the head section.",
+        snippet: `<style>
+  .custom-accent-box {
+    background: #6366f1;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px -1px rgba(99, 102, 241, 0.2);
+    text-align: center;
+  }
+</style>
+<div class="custom-accent-box">Styled with local CSS</div>`,
+        attributes: ["type", "media"]
+      },
+      
+      // 2. Text Content
+      {
+        tag: "h1",
+        category: "text",
+        display: "block",
+        desc: "Defines the most important, top-level section heading. Use headings sequentially (h1 to h6) to define semantic hierarchy.",
+        snippet: `<h1>Top Heading Level 1</h1>
+<h2>Sub Heading Level 2</h2>
+<h3>Section Heading Level 3</h3>`,
+        attributes: []
+      },
+      {
+        tag: "p",
+        category: "text",
+        display: "block",
+        desc: "Defines a paragraph of text. Browsers automatically add some space (margin) before and after each paragraph.",
+        snippet: `<p>This is the first paragraph of clean, readable text.</p>
+<p>This is the second paragraph. It is automatically placed on a new line with vertical margins spacing it from the first.</p>`,
+        attributes: []
+      },
+      {
+        tag: "hr",
+        category: "text",
+        display: "block",
+        desc: "Defines a thematic break (horizontal rule) in an HTML page, typically displayed as a horizontal line.",
+        snippet: `<p>Topic A finishes here.</p>
+<hr>
+<p>Topic B begins here, separated by a semantic line divider.</p>`,
+        attributes: []
+      },
+      {
+        tag: "br",
+        category: "text",
+        display: "inline",
+        desc: "Inserts a single line break. It is a self-closing element with no closing tag.",
+        snippet: `<p>This sentence has been broken<br>into two lines using a line break<br>inside a single paragraph.</p>`,
+        attributes: []
+      },
+      {
+        tag: "pre",
+        category: "text",
+        display: "block",
+        desc: "Defines preformatted text. The text is displayed in a fixed-width font, and it preserves both spaces and line breaks.",
+        snippet: `<pre>
+  L i n e   1 (indent 2)
+  L  i  n  e   2 (indent 2, double space)
+Line 3 (no indent)
+</pre>`,
+        attributes: []
+      },
+      {
+        tag: "blockquote",
+        category: "text",
+        display: "block",
+        desc: "Defines a section that is quoted from another source. Often rendered with indentation by browsers.",
+        snippet: `<blockquote cite="https://www.w3.org/TR/html5/">
+  "The web is more a social creation than a technical one. I designed it for a social effect — to help people work together."
+  <footer style="margin-top: 6px; font-size: 0.85em; color: gray;">— Tim Berners-Lee</footer>
+</blockquote>`,
+        attributes: ["cite"]
+      },
+      {
+        tag: "ol",
+        category: "text",
+        display: "block",
+        desc: "Defines an ordered (numbered) list. List items (li) are automatically numbered by the browser.",
+        snippet: `<ol>
+  <li>Open the refrigerator.</li>
+  <li>Put the elephant inside.</li>
+  <li>Close the refrigerator.</li>
+</ol>`,
+        attributes: ["type", "start", "reversed"]
+      },
+      {
+        tag: "ul",
+        category: "text",
+        display: "block",
+        desc: "Defines an unordered (bulleted) list. List items (li) are marked with bullets by default.",
+        snippet: `<ul>
+  <li>HyperText Markup Language (HTML)</li>
+  <li>Cascading Style Sheets (CSS)</li>
+  <li>JavaScript (JS)</li>
+</ul>`,
+        attributes: ["type"]
+      },
+      {
+        tag: "li",
+        category: "text",
+        display: "list-item",
+        desc: "Defines a list item. Must be contained within an ordered list (ol), unordered list (ul), or menu.",
+        snippet: `<ul>
+  <li>First item</li>
+  <li style="color: #6366f1; font-weight: bold;">Styled item</li>
+  <li>Third item</li>
+</ul>`,
+        attributes: ["value (in ol)"]
+      },
+      {
+        tag: "dl",
+        category: "text",
+        display: "block",
+        desc: "Defines a description list. Used in conjunction with dt (description term) and dd (description details) tags.",
+        snippet: `<dl>
+  <dt>HTML</dt>
+  <dd>Language for structuring web documents.</dd>
+  <dt>CSS</dt>
+  <dd>Language for describing the presentation of web pages.</dd>
+</dl>`,
+        attributes: []
+      },
+      {
+        tag: "figure",
+        category: "text",
+        display: "block",
+        desc: "Specifies self-contained content, like illustrations, diagrams, photos, code blocks, etc., often with a caption (figcaption).",
+        snippet: `<figure style="border: 1px solid #e2e8f0; padding: 8px; border-radius: 8px; max-width: 250px; text-align: center;">
+  <div style="background: linear-gradient(135deg, #a5b4fc, #818cf8); height: 120px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">
+    Figure Asset
+  </div>
+  <figcaption style="font-size: 0.8em; margin-top: 6px; color: gray;">Fig. 1 - Linear gradient demo card.</figcaption>
+</figure>`,
+        attributes: []
+      },
+      
+      // 3. Inline Text Semantics
+      {
+        tag: "a",
+        category: "inline",
+        display: "inline",
+        desc: "Defines a hyperlink, which is used to link from one page to another. The crucial attribute is 'href', indicating link target.",
+        snippet: `<p>
+  Learn more on the 
+  <a href="https://example.com" target="_blank" rel="noopener noreferrer" style="color: #4f46e5; text-decoration: underline;">
+    Example Site
+  </a> 
+  in a new tab.
+</p>`,
+        attributes: ["href", "target", "rel", "download"]
+      },
+      {
+        tag: "strong",
+        category: "inline",
+        display: "inline",
+        desc: "Defines text with strong importance. Browsers typically render this text in bold format.",
+        snippet: `<p>Please note: This action is <strong>strictly irreversible</strong>!</p>`,
+        attributes: []
+      },
+      {
+        tag: "em",
+        category: "inline",
+        display: "inline",
+        desc: "Defines emphasized text. Browsers typically render this text in italic format, offering vocal semantic stress.",
+        snippet: `<p>You <em>must</em> complete this submission by midnight.</p>`,
+        attributes: []
+      },
+      {
+        tag: "mark",
+        category: "inline",
+        display: "inline",
+        desc: "Defines text that should be marked or highlighted. Used to indicate relevance or focus inside matching contexts.",
+        snippet: `<p>When looking for keywords, the matched results will appear with <mark>highlighted backgrounds</mark> like this.</p>`,
+        attributes: []
+      },
+      {
+        tag: "code",
+        category: "inline",
+        display: "inline",
+        desc: "Defines a piece of computer code. Rendered in the browser's default monospaced font.",
+        snippet: `<p>To write text, use the <code>console.log("Hello World")</code> statement in JavaScript.</p>`,
+        attributes: []
+      },
+      {
+        tag: "small",
+        category: "inline",
+        display: "inline",
+        desc: "Renders small print (like copyright, fine print, legal disclaimers, side-comments) one size smaller.",
+        snippet: `<p>Plan price: $19.99/mo. <br><small>*Applicable taxes may apply upon checking out.</small></p>`,
+        attributes: []
+      },
+      {
+        tag: "span",
+        category: "inline",
+        display: "inline",
+        desc: "A generic inline container for styling, layout, or scripting purposes, without carrying any specific semantic meaning.",
+        snippet: `<p>This sentence has standard text, but <span style="color: #10b981; font-weight: bold; border-bottom: 2px dashed #10b981;">this part is green & dashed</span> due to a styled span element.</p>`,
+        attributes: []
+      },
+      {
+        tag: "sub",
+        category: "inline",
+        display: "inline",
+        desc: "Defines subscript text. Subscript text appears half a character below the normal line, in a smaller font.",
+        snippet: `<p>Water is represented chemically as H<sub>2</sub>O.</p>`,
+        attributes: []
+      },
+      {
+        tag: "sup",
+        category: "inline",
+        display: "inline",
+        desc: "Defines superscript text. Superscript text appears half a character above the normal line, in a smaller font.",
+        snippet: `<p>Einstein's equation is E = mc<sup>2</sup>.</p>`,
+        attributes: []
+      },
+      {
+        tag: "time",
+        category: "inline",
+        display: "inline",
+        desc: "Represents a specific period in time or date. Can include a datetime attribute for machine-readable dates.",
+        snippet: `<p>The project kickoff meeting is scheduled on <time datetime="2026-07-08T09:00">Wednesday at 9:00 AM</time>.</p>`,
+        attributes: ["datetime"]
+      },
+      {
+        tag: "abbr",
+        category: "inline",
+        display: "inline",
+        desc: "Defines an abbreviation or acronym. Hovering reveals the full expansion defined in the 'title' attribute.",
+        snippet: `<p>The <abbr title="World Health Organization">WHO</abbr> was founded in 1948.</p>`,
+        attributes: ["title"]
+      },
+
+      // 4. Multimedia & Embedded
+      {
+        tag: "img",
+        category: "multimedia",
+        display: "inline-block",
+        desc: "Used to embed an image in an HTML page. Requires 'src' (source URL) and 'alt' (alternative textual description) attributes.",
+        snippet: `<img src="./logo_infina.png" alt="Infina Logo" width="80" height="80" style="border: 2px solid #6366f1; border-radius: 12px; padding: 4px;">
+<!-- Fallback broken image example to see alt text -->
+<img src="broken-path.jpg" alt="Description of missing image" width="80" height="80" style="border: 1px dashed red;">`,
+        attributes: ["src", "alt", "width", "height", "loading", "srcset"]
+      },
+      {
+        tag: "video",
+        category: "multimedia",
+        display: "inline-block",
+        desc: "Used to embed video content in a document. Supports controls, autoplay, loop, muted, and fallback source child elements.",
+        snippet: `<video controls width="100%" style="max-width: 320px; border-radius: 8px;">
+  <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>`,
+        attributes: ["controls", "autoplay", "loop", "muted", "poster", "preload", "width", "height"]
+      },
+      {
+        tag: "audio",
+        category: "multimedia",
+        display: "inline-block",
+        desc: "Used to embed sound content in documents. Supports standard controls, custom formats, and fallback formats.",
+        snippet: `<audio controls src="https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3" style="width: 100%; max-width: 300px;">
+  Your browser does not support the audio element.
+</audio>`,
+        attributes: ["controls", "autoplay", "loop", "muted", "preload"]
+      },
+      {
+        tag: "iframe",
+        category: "multimedia",
+        display: "inline-block",
+        desc: "Used to embed another HTML document (an inline frame) within the current HTML page.",
+        snippet: `<iframe src="about:blank" title="Demo Frame" style="width: 100%; height: 120px; border: 1px dashed #6366f1; border-radius: 8px;" srcdoc="<h4 style='font-family:sans-serif;color:#4f46e5;margin:10px;'>Inside Iframe</h4><p style='font-family:sans-serif;font-size:0.85em;margin:10px;'>This is sandboxed frame content.</p>"></iframe>`,
+        attributes: ["src", "srcdoc", "title", "width", "height", "sandbox", "loading"]
+      },
+
+      // 5. Tables
+      {
+        tag: "table",
+        category: "tables",
+        display: "table",
+        desc: "Defines an HTML table. Wraps other elements like thead, tbody, tr, th, td, and caption to build structured rows and cells.",
+        snippet: `<table style="width: 100%; border-collapse: collapse; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+  <caption style="padding: 8px; font-weight: bold; color: #4f46e5;">Course Checklist</caption>
+  <thead>
+    <tr style="background-color: #6366f1; color: white;">
+      <th style="padding: 10px; text-align: left; border: 1px solid #e2e8f0;">Topic</th>
+      <th style="padding: 10px; text-align: center; border: 1px solid #e2e8f0;">Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #e2e8f0;">HTML Structure</td>
+      <td style="padding: 10px; text-align: center; border: 1px solid #e2e8f0; color: #10b981;">Complete</td>
+    </tr>
+    <tr style="background-color: #f8fafc;">
+      <td style="padding: 10px; border: 1px solid #e2e8f0;">GoLang Integration</td>
+      <td style="padding: 10px; text-align: center; border: 1px solid #e2e8f0; color: #fbbf24;">In Progress</td>
+    </tr>
+  </tbody>
+</table>`,
+        attributes: []
+      },
+      {
+        tag: "tr",
+        category: "tables",
+        display: "table-row",
+        desc: "Defines a row of cells in a table. It contains table headers (th) or table data (td) items.",
+        snippet: `<!-- Row definition inside a table body -->
+<tr>
+  <td style="padding: 8px; border: 1px solid #ddd;">Cell A1</td>
+  <td style="padding: 8px; border: 1px solid #ddd;">Cell B1</td>
+</tr>`,
+        attributes: []
+      },
+      {
+        tag: "th",
+        category: "tables",
+        display: "table-cell",
+        desc: "Defines a header cell in a table. Browsers automatically bold the contents and center them by default.",
+        snippet: `<!-- Headers with custom scopes -->
+<tr>
+  <th scope="col" style="padding: 8px; background: #ddd;">Header Name</th>
+  <th scope="col" style="padding: 8px; background: #ddd;">Header Score</th>
+</tr>`,
+        attributes: ["colspan", "rowspan", "scope"]
+      },
+      {
+        tag: "td",
+        category: "tables",
+        display: "table-cell",
+        desc: "Defines a standard data cell in a table. Contains elements like text, images, or forms.",
+        snippet: `<tr>
+  <!-- Colspan merges columns horizontally -->
+  <td colspan="2" style="padding: 8px; text-align: center; border: 1px solid #ddd;">Merged Row Cell</td>
+</tr>`,
+        attributes: ["colspan", "rowspan"]
+      },
+
+      // 6. Forms & Inputs
+      {
+        tag: "form",
+        category: "forms",
+        display: "block",
+        desc: "Defines an HTML form wrapper for collecting user inputs. Attributes include 'action' (submit URL) and 'method' (GET/POST).",
+        snippet: `<form onsubmit="alert('Forms submitted successfully!'); return false;" style="display:flex; flex-direction:column; gap:8px;">
+  <label for="demo-input">Enter text:</label>
+  <input type="text" id="demo-input" required style="padding:6px; border-radius:4px; border:1px solid #cbd5e1;">
+  <button type="submit" style="background:#4f46e5; color:white; border:none; padding:8px; border-radius:4px; cursor:pointer;">Submit form</button>
+</form>`,
+        attributes: ["action", "method", "target", "enctype", "autocomplete", "novalidate"]
+      },
+      {
+        tag: "input",
+        category: "forms",
+        display: "inline-block",
+        desc: "Creates interactive input fields to gather data. The 'type' attribute controls whether it is text, checkbox, radio, file, color, date, etc.",
+        snippet: `<div style="display: flex; flex-direction: column; gap: 10px;">
+  <label>Text Field: <input type="text" placeholder="Your name..."></label>
+  <label>Color Picker: <input type="color" value="#6366f1"></label>
+  <label>Range Slider: <input type="range" min="1" max="100" value="75"></label>
+  <label>Checkbox: <input type="checkbox" checked> I agree to terms</label>
+</div>`,
+        attributes: ["type", "value", "placeholder", "name", "required", "disabled", "maxlength", "min", "max"]
+      },
+      {
+        tag: "label",
+        category: "forms",
+        display: "inline",
+        desc: "Defines a label for an input element. Clicking the label focuses the associated input, improving user accessibility.",
+        snippet: `<div style="padding: 4px;">
+  <!-- Linking via 'for' attribute matching input 'id' -->
+  <input type="checkbox" id="subscribe-check">
+  <label for="subscribe-check" style="cursor: pointer; user-select: none;">Subscribe to our newsletters</label>
+</div>`,
+        attributes: ["for"]
+      },
+      {
+        tag: "button",
+        category: "forms",
+        display: "inline-block",
+        desc: "Defines a clickable button. Inside forms, the default action is submit. Can contain text, icons, and styling.",
+        snippet: `<button type="button" onclick="alert('Button clicked!')" style="background: linear-gradient(135deg, #4f46e5, #06b6d4); color: white; border: none; padding: 10px 16px; border-radius: 8px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+  Click Me Event
+</button>`,
+        attributes: ["type", "disabled", "name", "value"]
+      },
+      {
+        tag: "select",
+        category: "forms",
+        display: "inline-block",
+        desc: "Creates a drop-down list of choices, populated using option elements inside it.",
+        snippet: `<label for="stack-select">Choose tech stack:</label>
+<select id="stack-select" style="padding: 6px; border-radius: 6px; border: 1px solid #cbd5e1; background: white;">
+  <option value="nextjs">NextJS & React</option>
+  <option value="golang">Golang Backend</option>
+  <option value="flutter">Flutter Mobile</option>
+</select>`,
+        attributes: ["name", "disabled", "multiple", "required", "size"]
+      },
+      {
+        tag: "textarea",
+        category: "forms",
+        display: "inline-block",
+        desc: "Defines a multi-line text input control. Often used for feedback, text essays, or messages.",
+        snippet: `<label for="bio-text" style="display:block; margin-bottom:4px;">Write your biography:</label>
+<textarea id="bio-text" rows="4" cols="30" placeholder="Start typing here..." style="padding: 8px; border-radius: 6px; border: 1px solid #cbd5e1; font-family: sans-serif;"></textarea>`,
+        attributes: ["rows", "cols", "placeholder", "required", "maxlength", "disabled"]
+      },
+      {
+        tag: "fieldset",
+        category: "forms",
+        display: "block",
+        desc: "Groups related elements within a form, drawing a border around them. Legend defines a caption title for the fieldset.",
+        snippet: `<fieldset style="border: 2px solid #6366f1; border-radius: 8px; padding: 12px;">
+  <legend style="color: #6366f1; font-weight: bold; padding: 0 8px;">User Credentials</legend>
+  <label style="display:block; margin-bottom: 6px;">Email: <input type="email" placeholder="mail@example.com"></label>
+  <label style="display:block;">Password: <input type="password"></label>
+</fieldset>`,
+        attributes: ["disabled", "form", "name"]
+      },
+      {
+        tag: "progress",
+        category: "forms",
+        display: "inline-block",
+        desc: "Represents the completion progress of a task, typically displayed as a progress bar.",
+        snippet: `<div style="display:flex; flex-direction:column; gap:4px;">
+  <label for="file-progress">Uploading files:</label>
+  <progress id="file-progress" max="100" value="70" style="width: 100%; height: 12px; border-radius: 6px;"></progress>
+  <span style="font-size: 0.85em; color: gray;">70% completed</span>
+</div>`,
+        attributes: ["max", "value"]
+      },
+      {
+        tag: "meter",
+        category: "forms",
+        display: "inline-block",
+        desc: "Represents a scalar measurement within a known range, or a fractional value (e.g. disk usage, search relevance).",
+        snippet: `<div style="display:flex; flex-direction:column; gap:6px;">
+  <label>Disk Usage Space:</label>
+  <meter min="0" max="100" low="30" high="80" optimum="50" value="90" style="width: 100%; height: 14px;"></meter>
+  <span style="font-size: 0.8em; color: #ef4444;">Warning: Critical Disk Space (90%)</span>
+</div>`,
+        attributes: ["value", "min", "max", "low", "high", "optimum"]
+      },
+
+      // 7. Interactive
+      {
+        tag: "details",
+        category: "interactive",
+        display: "block",
+        desc: "Creates an interactive disclosure widget that the user can open or close. Contains summary and hidden details.",
+        snippet: `<details style="border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px; background: #f8fafc;">
+  <summary style="font-weight: bold; cursor: pointer; user-select: none;">Frequently Asked Question #1</summary>
+  <p style="margin-top: 8px; font-size: 0.9em; line-height: 1.5; color: #475569;">
+    The answer to this question is displayed dynamically once the details element accordion is toggled open.
+  </p>
+</details>`,
+        attributes: ["open"]
+      },
+      {
+        tag: "dialog",
+        category: "interactive",
+        display: "none",
+        desc: "Represents a dialog box, modal, window, or interactive popup. Utilizes JS `.showModal()` and `.close()` to toggle.",
+        snippet: `<div>
+  <!-- Instructions: We use dataset triggers hooked to JS handler on parent/local scope -->
+  <button data-show-dialog style="background:#4f46e5; color:white; border:none; padding:8px 12px; border-radius:6px; font-weight:600; cursor:pointer;">
+    Launch Modal dialog
+  </button>
+
+  <dialog style="border:none; box-shadow:0 25px 50px -12px rgba(0,0,0,0.25); border-radius:12px; padding:20px; width:280px; text-align:center; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%);">
+    <h3 style="margin-bottom:10px; font-family:sans-serif; color:#4f46e5;">Welcome Explorer!</h3>
+    <p style="font-size:0.875em; color:gray; margin-bottom:16px;">This is a modal dialog popup container.</p>
+    <button data-close-dialog style="background:#ef4444; color:white; border:none; padding:6px 12px; border-radius:4px; cursor:pointer;">
+      Close Dialog
+    </button>
+  </dialog>
+</div>`,
+        attributes: ["open"]
+      }
+    ];
+
+    // Category mapping translations
+    const categoriesDisplayMap = {
+      all: "All Tags",
+      structure: "Structure & Meta",
+      text: "Text Content",
+      inline: "Inline Semantics",
+      multimedia: "Multimedia & Frames",
+      tables: "Table Elements",
+      forms: "Forms & Controls",
+      interactive: "Interactive Widgets"
+    };
+
+    // ----------------------------------------------------
+    // APP INITIALIZATION & DOM SELECTIONS
+    // ----------------------------------------------------
+    const searchInput = document.getElementById("searchInput");
+    const categoriesList = document.getElementById("categoriesList");
+    const quickLinksGrid = document.getElementById("quickLinksGrid");
+    const catalogGrid = document.getElementById("catalogGrid");
+    const currentCategoryTitle = document.getElementById("currentCategoryTitle");
+    const catalogSubtitle = document.getElementById("catalogSubtitle");
+    const noResults = document.getElementById("noResults");
+    
+    const sandboxCode = document.getElementById("sandboxCode");
+    const sandboxPreview = document.getElementById("sandboxPreview");
+    const clearSandboxBtn = document.getElementById("clearSandbox");
+    const resetSandboxBtn = document.getElementById("resetSandbox");
+    const themeToggleBtn = document.getElementById("themeToggle");
+
+    // State Variables
+    let currentCategory = "all";
+    let searchQuery = "";
+    
+    // Default initial sandbox preview snippet (a beautiful intro page)
+    const defaultSandboxHtml = `<div style="font-family: system-ui, -apple-system, sans-serif; text-align: center; padding: 20px; background: linear-gradient(135deg, rgba(79,70,229,0.1), rgba(6,182,212,0.1)); border-radius: 12px; border: 1px solid rgba(79,70,229,0.2);">
+  <h2 style="color: #4f46e5; margin-bottom: 6px;">HTML Sandbox Playground</h2>
+  <p style="color: #64748b; font-size: 0.9em; margin-bottom: 15px;">Modify this code or click "Edit" on any tag block below to preview live output!</p>
+  <button onclick="alert('You clicked the live interactive button!')" style="background: #4f46e5; color: white; border: none; padding: 8px 16px; border-radius: 6px; font-weight: bold; cursor: pointer; transition: 0.2s;">
+    Click Me!
+  </button>
+</div>`;
+
+    // ----------------------------------------------------
+    // LIVE PREVIEW HELPER SYSTEM
+    // ----------------------------------------------------
+    function getThemeStyles() {
+      const isDark = document.body.classList.contains("dark-theme");
+      return {
+        bgColor: isDark ? "#0f172a" : "#ffffff",
+        textColor: isDark ? "#f8fafc" : "#0f172a",
+        borderColor: isDark ? "rgba(255, 255, 255, 0.08)" : "rgba(15, 23, 42, 0.08)",
+        tableThBg: isDark ? "#1e293b" : "#f1f5f9"
+      };
+    }
+
+    function buildIframeContent(snippet) {
+      const styles = getThemeStyles();
+      return `
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+          <meta charset="UTF-8">
+          <style>
+            * { box-sizing: border-box; }
+            body {
+              font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+              color: ${styles.textColor};
+              background-color: ${styles.bgColor};
+              margin: 1rem;
+              line-height: 1.5;
+              font-size: 0.9rem;
+              transition: background-color 0.2s, color 0.2s;
+            }
+            img { max-width: 100%; height: auto; border-radius: 6px; }
+            table { border-collapse: collapse; width: 100%; margin-bottom: 1rem; }
+            th, td { border: 1px solid ${styles.borderColor}; padding: 8px; text-align: left; }
+            th { background-color: ${styles.tableThBg}; font-weight: 600; }
+            pre { background: #0b0f19; color: #f1f5f9; padding: 10px; border-radius: 6px; overflow-x: auto; }
+            code { font-family: monospace; background: rgba(99,102,241,0.1); color: #6366f1; padding: 2px 4px; border-radius: 4px; font-size: 0.85em; }
+            dialog::backdrop { background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px); }
+          </style>
+        </head>
+        <body>
+          ${snippet}
+          
+          <script>
+            (function() {
+              // Enable Modal dialog opening and closing inside the preview iframe
+              var showDialogBtns = document.querySelectorAll('[data-show-dialog]');
+              var closeDialogBtns = document.querySelectorAll('[data-close-dialog]');
+              var dialogElement = document.querySelector('dialog');
+              
+              if (dialogElement) {
+                showDialogBtns.forEach(function(btn) {
+                  btn.addEventListener('click', function() {
+                    dialogElement.showModal();
+                  });
+                });
+                closeDialogBtns.forEach(function(btn) {
+                  btn.addEventListener('click', function() {
+                    dialogElement.close();
+                  });
+                });
+              }
+            })();
+          <\/script>
+        </body>
+        </html>
+      `;
+    }
+
+    function renderIframe(iframeElement, snippet) {
+      if (!iframeElement) return;
+      try {
+        const frameDoc = iframeElement.contentDocument || iframeElement.contentWindow.document;
+        frameDoc.open();
+        frameDoc.write(buildIframeContent(snippet));
+        frameDoc.close();
+      } catch (err) {
+        console.error("Failed to render preview inside iframe", err);
+      }
+    }
+
+    // Refresh all iframe previews on theme toggle
+    function refreshAllPreviews() {
+      // Refresh Sandbox preview
+      renderIframe(sandboxPreview, sandboxCode.value);
+
+      // Refresh every visible catalog item's preview
+      const cards = catalogGrid.querySelectorAll(".tag-card");
+      cards.forEach(card => {
+        const index = card.getAttribute("data-index");
+        const tagObj = tagsDatabase[index];
+        const previewIframe = card.querySelector(".preview-iframe-element");
+        if (previewIframe && tagObj) {
+          renderIframe(previewIframe, tagObj.snippet);
+        }
+      });
+    }
+
+    // ----------------------------------------------------
+    // LIVE SANDBOX LOGIC
+    // ----------------------------------------------------
+    sandboxCode.value = defaultSandboxHtml;
+    renderIframe(sandboxPreview, defaultSandboxHtml);
+
+    sandboxCode.addEventListener("input", () => {
+      renderIframe(sandboxPreview, sandboxCode.value);
+    });
+
+    clearSandboxBtn.addEventListener("click", () => {
+      sandboxCode.value = "";
+      renderIframe(sandboxPreview, "");
+      sandboxCode.focus();
+    });
+
+    resetSandboxBtn.addEventListener("click", () => {
+      sandboxCode.value = defaultSandboxHtml;
+      renderIframe(sandboxPreview, defaultSandboxHtml);
+    });
+
+    function loadSnippetToSandbox(snippet) {
+      sandboxCode.value = snippet;
+      renderIframe(sandboxPreview, snippet);
+      // Explicitly scroll custom scroll container back to top
+      const workspace = document.querySelector(".workspace");
+      if (workspace) {
+        workspace.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    // ----------------------------------------------------
+    // SYNTAX HIGHLIGHTING ENGINE (Custom Light JS regex)
+    // ----------------------------------------------------
+    function highlightHTML(code) {
+      let escaped = code
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+
+      // Single regex to match comments, strings, tag names, and attribute names.
+      // Group 1: Comments -> &lt;!-- ... --&gt;
+      // Group 2: Strings -> "..."
+      // Group 3 & 4: Tag name opening -> (&lt;\/?)([a-zA-Z0-9:-]+)
+      // Group 5: Attribute names -> ([a-zA-Z0-9:-]+)=
+      const regex = /(&lt;!--[\s\S]*?--&gt;)|("[^"]*")|(&lt;\/?)([a-zA-Z0-9:-]+)|(\b[a-zA-Z0-9:-]+=)/g;
+
+      return escaped.replace(regex, (match, comment, string, tagStart, tagName, attrName) => {
+        if (comment) {
+          return `<span class="code-comment">${comment}</span>`;
+        }
+        if (string) {
+          return `<span class="code-val">${string}</span>`;
+        }
+        if (tagName) {
+          return `${tagStart}<span class="code-tag">${tagName}</span>`;
+        }
+        if (attrName) {
+          const name = attrName.slice(0, -1);
+          return `<span class="code-attr">${name}</span>=`;
+        }
+        return match;
+      });
+    }
+
+    // ----------------------------------------------------
+    // SIDEBAR CATEGORIES & CARD RENDERING LOGIC
+    // ----------------------------------------------------
+    
+    // Calculate category counts
+    function updateCounts() {
+      const counts = { all: tagsDatabase.length };
+      tagsDatabase.forEach(t => {
+        counts[t.category] = (counts[t.category] || 0) + 1;
+      });
+
+      // Update counters in HTML
+      document.getElementById("count-all").textContent = counts.all;
+      
+      // Clear dynamically generated sidebar categories except 'all'
+      const customBtns = categoriesList.querySelectorAll("li:not(:first-child)");
+      customBtns.forEach(btn => btn.remove());
+
+      // Re-populate counts & category btns dynamically
+      Object.keys(categoriesDisplayMap).forEach(key => {
+        if (key === "all") return;
+        const count = counts[key] || 0;
+        
+        const li = document.createElement("li");
+        li.innerHTML = `
+          <button class="category-btn ${currentCategory === key ? 'active' : ''}" data-category="${key}">
+            <span>${categoriesDisplayMap[key]}</span>
+            <span class="category-count">${count}</span>
+          </button>
+        `;
+        categoriesList.appendChild(li);
+      });
+      
+      // Wire up category click events
+      const categoryBtns = categoriesList.querySelectorAll(".category-btn");
+      categoryBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          categoryBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentCategory = btn.getAttribute("data-category");
+          renderCatalog();
+        });
+      });
+    }
+
+    // Generate tag links grid
+    function renderQuickLinks() {
+      quickLinksGrid.innerHTML = "";
+      // Sort tags alphabetically for quick navigation grid
+      const sortedTags = [...tagsDatabase].sort((a, b) => a.tag.localeCompare(b.tag));
+      
+      sortedTags.forEach(t => {
+        // Find index of tag in main database
+        const mainIndex = tagsDatabase.findIndex(orig => orig.tag === t.tag);
+        const tagLink = document.createElement("div");
+        tagLink.className = "tag-link-item";
+        tagLink.textContent = `<${t.tag}>`;
+        tagLink.title = `Scroll to <${t.tag}>`;
+        tagLink.addEventListener("click", () => {
+          // Switch category to active one or 'all' to ensure visibility
+          if (currentCategory !== "all" && currentCategory !== t.category) {
+            currentCategory = "all";
+            // Update sidebar buttons active state
+            const categoryBtns = categoriesList.querySelectorAll(".category-btn");
+            categoryBtns.forEach(b => {
+              if (b.getAttribute("data-category") === "all") {
+                b.classList.add("active");
+              } else {
+                b.classList.remove("active");
+              }
+            });
+            renderCatalog();
+          }
+          
+          // Scroll to card
+          setTimeout(() => {
+            const cardElement = document.getElementById(`tag-card-${mainIndex}`);
+            if (cardElement) {
+              cardElement.scrollIntoView({ behavior: "smooth", block: "center" });
+              // Highlight flash animation
+              cardElement.style.borderColor = "var(--accent)";
+              cardElement.style.boxShadow = "0 0 15px rgba(var(--accent-rgb), 0.4)";
+              setTimeout(() => {
+                cardElement.style.borderColor = "";
+                cardElement.style.boxShadow = "";
+              }, 1500);
+            }
+          }, 50);
+        });
+        quickLinksGrid.appendChild(tagLink);
+      });
+    }
+
+    // Render the main catalog of cards
+    function renderCatalog() {
+      catalogGrid.innerHTML = "";
+      
+      // Update catalog headers
+      currentCategoryTitle.textContent = categoriesDisplayMap[currentCategory] || "Tags";
+      
+      // Filtering items
+      const filtered = tagsDatabase.map((t, idx) => ({ tag: t, originalIndex: idx })).filter(item => {
+        const matchesCategory = (currentCategory === "all" || item.tag.category === currentCategory);
+        const matchesSearch = item.tag.tag.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                              item.tag.desc.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                              item.tag.category.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchesCategory && matchesSearch;
+      });
+
+      // Show no-results view if list empty
+      if (filtered.length === 0) {
+        noResults.style.display = "block";
+      } else {
+        noResults.style.display = "none";
+      }
+
+      // Render cards
+      filtered.forEach((item) => {
+        const t = item.tag;
+        const originalIndex = item.originalIndex;
+        
+        const card = document.createElement("article");
+        card.className = "tag-card";
+        card.id = `tag-card-${originalIndex}`;
+        card.setAttribute("data-index", originalIndex);
+
+        // Build list of attributes badges
+        let attrsHtml = "";
+        if (t.attributes && t.attributes.length > 0) {
+          const badges = t.attributes.map(attr => `<span class="attr-badge">${attr}</span>`).join("");
+          attrsHtml = `
+            <div class="tag-attributes">
+              <span class="attributes-label">Attributes</span>
+              <div class="attributes-list">${badges}</div>
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="card-header">
+            <div class="card-title-group">
+              <div class="tag-badge">&lt;${t.tag}&gt;</div>
+            </div>
+            <div class="card-badges">
+              <span class="badge badge-display">${t.display}</span>
+              <span class="badge badge-cat">${categoriesDisplayMap[t.category]}</span>
+            </div>
+          </div>
+          
+          <div class="card-body">
+            <p class="tag-desc">${t.desc}</p>
+            
+            <div class="tag-playground">
+              <div class="code-container">
+                <div class="code-actions">
+                  <button class="btn-icon copy-btn" title="Copy snippet">
+                    <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  </button>
+                  <button class="btn-icon edit-btn" title="Edit in Sandbox">
+                    <svg viewBox="0 0 24 24"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                  </button>
+                </div>
+                <pre class="pre-code"><code>${highlightHTML(t.snippet)}</code></pre>
+              </div>
+              
+              <div class="preview-container">
+                <iframe class="preview-iframe-element"></iframe>
+                <span class="sandbox-label">Preview</span>
+              </div>
+            </div>
+            
+            ${attrsHtml}
+          </div>
+        `;
+
+        catalogGrid.appendChild(card);
+
+        // Inject content into preview iframe
+        const previewIframe = card.querySelector(".preview-iframe-element");
+        renderIframe(previewIframe, t.snippet);
+
+        // Event hooks inside cards:
+        // 1. Copy snippet
+        const copyBtn = card.querySelector(".copy-btn");
+        copyBtn.addEventListener("click", () => {
+          navigator.clipboard.writeText(t.snippet).then(() => {
+            const svg = copyBtn.querySelector("svg");
+            // Switch to checkmark
+            copyBtn.innerHTML = `<svg viewBox="0 0 24 24" style="stroke: #10b981;"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+            setTimeout(() => {
+              copyBtn.innerHTML = `<svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>`;
+            }, 1500);
+          }).catch(err => {
+            console.error("Clipboard copy failed", err);
+          });
+        });
+
+        // 2. Edit in Sandbox
+        const editBtn = card.querySelector(".edit-btn");
+        editBtn.addEventListener("click", () => {
+          loadSnippetToSandbox(t.snippet);
+        });
+      });
+    }
+
+    // ----------------------------------------------------
+    // SEARCH & FILTER HANDLERS
+    // ----------------------------------------------------
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderCatalog();
+    });
+
+    // ----------------------------------------------------
+    // THEME SWITCHER LOGIC
+    // ----------------------------------------------------
+    // Load persisted theme
+    const activeTheme = localStorage.getItem("theme");
+    if (activeTheme === "dark") {
+      document.body.classList.add("dark-theme");
+    }
+
+    themeToggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark-theme");
+      const isDark = document.body.classList.contains("dark-theme");
+      localStorage.setItem("theme", isDark ? "dark" : "light");
+      
+      // Refresh all dynamic iframe contents to pick up new colors
+      refreshAllPreviews();
+    });
+
+    // ----------------------------------------------------
+    // APP LAUNCH
+    // ----------------------------------------------------
+    updateCounts();
+    renderQuickLinks();
+    renderCatalog();
+    
+  </script>
+</body>
+</html>

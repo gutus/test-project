@@ -1,40 +1,151 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HTML Next Golang - Belajar Ngoding</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1.main-title {
+            font-size: 2.5rem;
+            color: #38bdf8;
+            margin: 15px 0 5px 0;
+        }
+
+        .nav-menu {
+            margin-top: 15px; 
+            font-weight: bold; 
+            background: #1e293b; 
+            padding: 10px 20px; 
+            border-radius: 8px;
+        }
+
+        .nav-menu a {
+            color: #38bdf8;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        .nav-menu a.active {
+            color: #a7f3d0;
+            text-decoration: underline;
+        }
+
+        .card {
+            background-color: #1e293b;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            color: #e2e8f0;
+        }
+
+        h2.card-title {
+            color: #f472b6;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        mark {
+            background-color: #fbbf24;
+            color: #0f172a;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        
+        ul, ol {
+            padding-left: 20px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+    </style>
 </head>
-
 <body>
-    <img src="./logo_infina.png" alt="Logo Infina" width="100" height="100">
-    <h1>Belajar HTML Next Golang</h1>
-    <hr>
-    <a href="./index.html">Home</a> | <a href="./service.html">Service</a> | <a href="#">Contact</a>
-    <hr>
-    <p>Belajar <em>HTML</em> dan <strong>GoLang</strong> dan <mark>NextJS</mark></p>
-    <h1>Judul H1</h1>
-    <h2>Judul H2</h2>
-    <h3>Judul H3</h3>
-    <h4>Judul H4</h4>
-    <h5>Judul H5</h5>
-    <h6>Judul H6</h6>
+    <div class="container">
+        <div class="header">
+            <img src="./logo_infina.png" alt="Logo Infina" width="80" height="80" style="border-radius: 12px; background-color: white; padding: 5px;">
+            <h1 class="main-title">Belajar HTML Next Golang</h1>
+            
+            <div class="nav-menu">
+                <a href="./index.html" class="active">Home</a> | 
+                <a href="./service.html">Service</a> | 
+                <a href="./html_reference.html">HTML Reference & Sandbox</a> | 
+                <a href="./css_reference.html">CSS Reference</a> | 
+                <a href="./git_reference.html">Git Reference</a> | 
+                <a href="#">Contact</a>
+            </div>
+        </div>
 
-    <h2><strong>Unordred</strong> List</h2>
-    <ul>
-        <li>HTML</li>
-        <li>GoLang</li>
-        <li>NextJS</li>
-    </ul>
-    <h2><strong>Ordered</strong> List</h2>
-    <ol>
-        <li>HTML</li>
-        <li>GoLang</li>
-        <li>NextJS</li>
+        <div class="card">
+            <h2 class="card-title">🚀 Welcome to the Bootcamp</h2>
+            <p>Belajar <em>HTML</em>, <strong>GoLang</strong>, dan <mark>NextJS</mark> secara komprehensif dari dasar hingga mahir dengan layout interaktif.</p>
+        </div>
 
-    </ol>
+        <div class="card">
+            <h2 class="card-title">📝 Typography Showcase</h2>
+            <h1>Judul H1 - Utama</h1>
+            <h2>Judul H2 - Sub-bagian</h2>
+            <h3>Judul H3 - Sub-sub-bagian</h3>
+            <h4>Judul H4 - Detail</h4>
+            <h5>Judul H5 - Lebih detail</h5>
+            <h6>Judul H6 - Terkecil</h6>
+        </div>
 
+        <div class="card" style="display: flex; gap: 40px; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 200px;">
+                <h2 class="card-title" style="border:none; color: #fbbf24;"><strong>Unordered</strong> List</h2>
+                <ul>
+                    <li>HTML (Structure)</li>
+                    <li>CSS (Styling)</li>
+                    <li>GoLang (Backend)</li>
+                    <li>NextJS (Frontend)</li>
+                </ul>
+            </div>
+            <div style="flex: 1; min-width: 200px;">
+                <h2 class="card-title" style="border:none; color: #a7f3d0;"><strong>Ordered</strong> List</h2>
+                <ol>
+                    <li>HTML (Structure)</li>
+                    <li>CSS (Styling)</li>
+                    <li>GoLang (Backend)</li>
+                    <li>NextJS (Frontend)</li>
+                </ol>
+            </div>
+        </div>
+    </div>
 </body>
-
 </html>

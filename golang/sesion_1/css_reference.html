@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Reference - The Dummy's Guide</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #38bdf8;
+            margin: 0;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: #f472b6;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        h3 {
+            color: #fbbf24;
+            font-size: 1.2rem;
+            margin-top: 24px;
+        }
+
+        .card {
+            background-color: #1e293b;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        code {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #0f172a;
+            padding: 4px 8px;
+            border-radius: 6px;
+            color: #a7f3d0;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #020617;
+            padding: 16px;
+            border-radius: 8px;
+            overflow-x: auto;
+            border: 1px solid #334155;
+            margin-top: 10px;
+        }
+
+        pre code {
+            background-color: transparent;
+            padding: 0;
+            color: #a7f3d0;
+            font-size: 0.95em;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 12px;
+        }
+        
+        .highlight {
+            color: #38bdf8;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>CSS Reference: The Dummy's Guide</h1>
+            <div style="margin-top: 15px; font-weight: bold; background: #1e293b; padding: 10px 20px; border-radius: 8px;">
+                <a href="./index.html" style="color: #38bdf8; text-decoration: none; margin: 0 10px;">Home</a> | 
+                <a href="./service.html" style="color: #38bdf8; text-decoration: none; margin: 0 10px;">Service</a> | 
+                <a href="./html_reference.html" style="color: #38bdf8; text-decoration: none; margin: 0 10px;">HTML Reference & Sandbox</a> | 
+                <a href="./css_reference.html" style="color: #f472b6; text-decoration: underline; margin: 0 10px;">CSS Reference</a> | 
+                <a href="./git_reference.html" style="color: #38bdf8; text-decoration: none; margin: 0 10px;">Git Reference</a> | 
+                <a href="#" style="color: #38bdf8; text-decoration: none; margin: 0 10px;">Contact</a>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>🧠 1. What is CSS? (The Analogy)</h2>
+            <p>If building a website was like building a human being:</p>
+            <ul>
+                <li><strong>HTML</strong> is the <span class="highlight">skeleton</span> (bones, structure).</li>
+                <li><strong>CSS</strong> is the <span class="highlight">skin, hair, and clothes</span> (colors, spacing, and style).</li>
+            </ul>
+            <p>Without CSS, websites are just plain black-and-white text and ugly blue links. CSS makes things look pretty!</p>
+        </div>
+
+        <div class="card">
+            <h2>🎯 2. Selectors (How to target things)</h2>
+            <p>To style something, you first need to tell CSS <em>what</em> to style. This is called a <strong>Selector</strong>.</p>
+            
+            <h3>The 3 Main Ways to Select:</h3>
+            <ul>
+                <li><strong>Element Selector:</strong> Targets ALL tags of a certain type.<br>
+                    <em>Analogy: "Hey, ALL humans wear red shirts."</em>
+                    <pre><code>p { color: red; } /* Targets all &lt;p&gt; tags */</code></pre>
+                </li>
+                <li><strong>Class Selector (starts with a dot <code>.</code>):</strong> Targets a specific group of elements.<br>
+                    <em>Analogy: "Hey, only the POLICE OFFICERS wear blue shirts."</em>
+                    <pre><code>.police { color: blue; } /* Targets &lt;div class="police"&gt; */</code></pre>
+                </li>
+                <li><strong>ID Selector (starts with a hash <code>#</code>):</strong> Targets ONE specific, unique element.<br>
+                    <em>Analogy: "Hey, the PRESIDENT gets a gold suit."</em>
+                    <pre><code>#president { color: gold; } /* Targets &lt;div id="president"&gt; */</code></pre>
+                </li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>📦 3. The Box Model (Crucial Concept!)</h2>
+            <p>In CSS, <strong>everything is a box</strong>. Literally every text, image, and button is inside a rectangular box.</p>
+            <p>Understanding the box model is the secret to spacing things correctly:</p>
+            <ul>
+                <li><strong>Content:</strong> The actual text or image (You).</li>
+                <li><strong>Padding:</strong> Space INSIDE the box (The thick jacket you are wearing).</li>
+                <li><strong>Border:</strong> The outline of the box (The walls of your room).</li>
+                <li><strong>Margin:</strong> Space OUTSIDE the box (Your personal space to keep others away).</li>
+            </ul>
+            <pre><code>.my-box {
+    padding: 20px; /* Expands the inside */
+    border: 2px solid white; /* Draws a wall */
+    margin: 30px; /* Pushes other elements away */
+}</code></pre>
+        </div>
+        
+        <div class="card">
+            <h2>🪄 4. Flexbox (The Magic Layout Tool)</h2>
+            <p>In the old days, placing two boxes side-by-side was a nightmare. Then came <strong>Flexbox</strong>.</p>
+            <p>Flexbox works on a <strong>Parent-Child</strong> relationship. You give the magical flex powers to the <em>Parent</em>, and it controls how the <em>Children</em> behave.</p>
+            
+            <h3>Step 1: Turn on Flexbox (on the Parent)</h3>
+            <pre><code>.parent {
+    display: flex; /* Bam! The children now sit side-by-side. */
+}</code></pre>
+
+            <h3>Step 2: Align Left/Right/Center (Horizontal)</h3>
+            <p>Use <code>justify-content</code> on the parent to move items horizontally:</p>
+            <ul>
+                <li><code>justify-content: center;</code> (Packs items in the middle)</li>
+                <li><code>justify-content: space-between;</code> (Pushes items to the far left and right edges)</li>
+                <li><code>justify-content: flex-end;</code> (Pushes items to the right)</li>
+            </ul>
+
+            <h3>Step 3: Align Top/Bottom/Middle (Vertical)</h3>
+            <p>Use <code>align-items</code> on the parent to move items vertically:</p>
+            <ul>
+                <li><code>align-items: center;</code> (Perfectly centers items vertically!)</li>
+                <li><code>align-items: flex-start;</code> (Pushes to the top)</li>
+                <li><code>align-items: flex-end;</code> (Pushes to the bottom)</li>
+            </ul>
+
+            <h3>Ultimate Centering Trick</h3>
+            <p>If you want to center a child perfectly in the middle of a screen, just give the parent this:</p>
+            <pre><code>.parent {
+    display: flex;
+    justify-content: center; /* Horizontally centered */
+    align-items: center; /* Vertically centered */
+    height: 100vh; /* Make parent fill the whole screen */
+}</code></pre>
+        </div>
+    </div>
+</body>
+</html>

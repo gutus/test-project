@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS & Git Reference</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #38bdf8;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: #f472b6;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 10px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #fbbf24;
+            font-size: 1.2rem;
+            margin-top: 24px;
+        }
+
+        .card {
+            background-color: #1e293b;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        code {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #0f172a;
+            padding: 4px 8px;
+            border-radius: 6px;
+            color: #a7f3d0;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #020617;
+            padding: 16px;
+            border-radius: 8px;
+            overflow-x: auto;
+            border: 1px solid #334155;
+            margin-top: 10px;
+        }
+
+        pre code {
+            background-color: transparent;
+            padding: 0;
+            color: #a7f3d0;
+            font-size: 0.95em;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 12px;
+        }
+        
+        strong {
+            color: #bae6fd;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>CSS & Git: The Simple Way</h1>
+        
+        <div class="card">
+            <h2>🎨 CSS Basics</h2>
+            <p>CSS (Cascading Style Sheets) is used to style and layout web pages.</p>
+            
+            <h3>Selectors & Styling</h3>
+            <ul>
+                <li><code>element</code> - Selects all HTML elements of that type (e.g., <code>p { color: red; }</code>)</li>
+                <li><code>.class</code> - Selects elements with a specific class (e.g., <code>.btn { padding: 10px; }</code>)</li>
+                <li><code>#id</code> - Selects a single element with a specific ID (e.g., <code>#header { background: #333; }</code>)</li>
+            </ul>
+
+            <h3>The Box Model</h3>
+            <p>Every element in CSS is a box consisting of: Content, Padding, Border, and Margin.</p>
+            <pre><code>.box {
+    margin: 20px;     /* Space OUTSIDE the element */
+    border: 1px solid black;
+    padding: 15px;    /* Space INSIDE the element */
+    width: 200px;     /* Content width */
+}</code></pre>
+            
+            <h3>Flexbox (Simple Layouts)</h3>
+            <p>Flexbox makes it incredibly easy to align things side-by-side or center them.</p>
+            <pre><code>.container {
+    display: flex;
+    justify-content: center; /* space-between, flex-start */
+    align-items: center;     /* flex-start, flex-end */
+    gap: 10px;               /* Space between items */
+}</code></pre>
+        </div>
+
+        <div class="card">
+            <h2>🐙 Git Basics</h2>
+            <p>Git is a version control system to track changes in your code safely.</p>
+
+            <h3>The Daily Workflow</h3>
+            <ul>
+                <li><strong>Check status:</strong> <code>git status</code> (See what files changed)</li>
+                <li><strong>Stage changes:</strong> <code>git add .</code> (Add all changed files to the staging area)</li>
+                <li><strong>Commit changes:</strong> <code>git commit -m "Your message"</code> (Save the snapshot locally)</li>
+                <li><strong>Push to remote:</strong> <code>git push</code> (Upload your commits to GitHub/GitLab)</li>
+            </ul>
+
+            <h3>Branching</h3>
+            <p>Branches allow you to work on features safely without breaking the main code.</p>
+            <ul>
+                <li><strong>Create & switch to new branch:</strong> <code>git checkout -b feature-name</code></li>
+                <li><strong>Switch back to main:</strong> <code>git checkout main</code></li>
+                <li><strong>Merge branch into current branch:</strong> <code>git merge feature-name</code></li>
+            </ul>
+
+            <h3>Getting Updates</h3>
+            <ul>
+                <li><strong>Fetch and merge remote updates:</strong> <code>git pull</code></li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

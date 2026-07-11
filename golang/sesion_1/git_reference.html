@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git Reference</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .back-btn {
+            background-color: #3b82f6;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background-color 0.2s, transform 0.2s;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background-color: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #f43f5e;
+            margin: 0;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: #f472b6;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 10px;
+            margin-top: 20px;
+        }
+
+        h3 {
+            color: #fbbf24;
+            font-size: 1.2rem;
+            margin-top: 24px;
+        }
+
+        .card {
+            background-color: #1e293b;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        code {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #0f172a;
+            padding: 4px 8px;
+            border-radius: 6px;
+            color: #a7f3d0;
+            font-size: 0.9em;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 12px;
+        }
+        
+        strong {
+            color: #bae6fd;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header" style="flex-direction: column; text-align: center;">
+            <h1>Git Reference</h1>
+            <div style="margin-top: 15px; font-weight: bold; background: #1e293b; padding: 10px 20px; border-radius: 8px;">
+                <a href="./index.html" style="color: #38bdf8; text-decoration: none; margin: 0 10px;">Home</a> | 
+                <a href="./service.html" style="color: #38bdf8; text-decoration: none; margin: 0 10px;">Service</a> | 
+                <a href="./html_reference.html" style="color: #38bdf8; text-decoration: none; margin: 0 10px;">HTML Reference & Sandbox</a> | 
+                <a href="./css_reference.html" style="color: #38bdf8; text-decoration: none; margin: 0 10px;">CSS Reference</a> | 
+                <a href="./git_reference.html" style="color: #f43f5e; text-decoration: underline; margin: 0 10px;">Git Reference</a> | 
+                <a href="#" style="color: #38bdf8; text-decoration: none; margin: 0 10px;">Contact</a>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>🐙 Git Basics</h2>
+            <p>Git is a version control system to track changes in your code safely.</p>
+
+            <h3>The Daily Workflow</h3>
+            <ul>
+                <li><strong>Check status:</strong> <code>git status</code> (See what files changed)</li>
+                <li><strong>Stage changes:</strong> <code>git add .</code> (Add all changed files to the staging area)</li>
+                <li><strong>Commit changes:</strong> <code>git commit -m "Your message"</code> (Save the snapshot locally)</li>
+                <li><strong>Push to remote:</strong> <code>git push</code> (Upload your commits to GitHub/GitLab)</li>
+            </ul>
+
+            <h3>Branching</h3>
+            <p>Branches allow you to work on features safely without breaking the main code.</p>
+            <ul>
+                <li><strong>Create & switch to new branch:</strong> <code>git checkout -b feature-name</code></li>
+                <li><strong>Switch back to main:</strong> <code>git checkout main</code></li>
+                <li><strong>Merge branch into current branch:</strong> <code>git merge feature-name</code></li>
+            </ul>
+
+            <h3>Getting Updates</h3>
+            <ul>
+                <li><strong>Fetch and merge remote updates:</strong> <code>git pull</code></li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>🛠 Git Advanced</h2>
+            <p>Useful commands for intermediate workflows.</p>
+
+            <h3>Stashing</h3>
+            <p>Save uncommitted work temporarily without committing.</p>
+            <ul>
+                <li><strong>Save changes:</strong> <code>git stash</code></li>
+                <li><strong>Apply saved changes:</strong> <code>git stash pop</code></li>
+            </ul>
+
+            <h3>Viewing History</h3>
+            <p>Understand the past changes in your repository.</p>
+            <ul>
+                <li><strong>View commit log:</strong> <code>git log --oneline</code></li>
+                <li><strong>View changes in a file:</strong> <code>git diff filename</code></li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
